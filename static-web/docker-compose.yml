@@ -1,0 +1,47 @@
+services:
+  app1:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.dev
+      target: production
+    expose:
+      - '4000'
+    environment:
+      - PORT=4000
+      - APP_NAME=APP1
+
+  app2:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.dev
+      target: production
+    expose:
+      - '4000'
+    environment:
+      - PORT=4000
+      - APP_NAME=APP2
+
+  app3:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.dev
+      target: production
+    expose:
+      - '4000'
+    environment:
+      - PORT=4000
+      - APP_NAME=APP3
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.prod
+      target: nginx
+
+    ports:
+      - '8080:80'
+
+    depends_on:
+      - app1
+      - app2
+      - app3

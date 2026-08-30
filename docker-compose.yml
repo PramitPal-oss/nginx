@@ -1,0 +1,18 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-practice
+
+    ports:
+      - '8080:80'
+      - '8443:443'
+
+    volumes:
+      # SSL Certificate
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+
+      # Our Nginx config
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+
+      # Our static website
+      - ./html:/usr/share/nginx/html:ro

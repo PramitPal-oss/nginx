@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - '4001:4000'
+    environment:
+      - PORT=4000
